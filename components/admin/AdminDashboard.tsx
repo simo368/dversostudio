@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut, type User } from "firebase/auth";
-import { getFirebaseAuth, getFirebaseDb, getFirebaseStorage, isFirebaseConfigured } from "@/lib/firebase";
+import { getFirebaseAuth, getFirebaseDb, getFirebaseStorage, getMissingFirebaseKeys, isFirebaseConfigured } from "@/lib/firebase";
 import ProjectsTab from "@/components/admin/ProjectsTab";
 import ServicesTab from "@/components/admin/ServicesTab";
 import ContentTab from "@/components/admin/ContentTab";
@@ -58,14 +58,18 @@ export default function AdminDashboard() {
   };
 
   if (!configured) {
+    const missing = getMissingFirebaseKeys();
     return (
       <div className="admin-login-wrap">
         <div className="admin-login-box">
           <h1>Firebase non configurato</h1>
           <p>
-            Imposta le variabili <code>NEXT_PUBLIC_FIREBASE_*</code> in <code>.env.local</code> seguendo{" "}
-            <code>.env.example</code> e la guida in <code>docs/admin.md</code>. Il sito pubblico continua comunque a
+            Imposta le variabili <code>NEXT_PUBLIC_FIREBASE_*</code> in <code>.env.local</code> (o nelle variabili di
+            build di Vercel / GitHub Actions) seguendo <code>docs/admin.md</code>. Il sito pubblico continua comunque a
             funzionare con i dati di fallback.
+          </p>
+          <p>
+            Variabili mancanti nella build attuale: <code>{missing.join(", ")}</code>
           </p>
           <Link href="/" className="admin-btn">
             ← Torna al sito
