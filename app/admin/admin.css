@@ -1,0 +1,390 @@
+.admin-shell {
+  min-height: 100dvh;
+  background: var(--black);
+  color: var(--ivory);
+  padding: 28px clamp(20px, 5vw, 64px) 64px;
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.admin-brand h1 {
+  margin: 0;
+  font: 400 clamp(24px, 3vw, 34px)/1 "Cormorant Garamond", serif;
+  letter-spacing: .08em;
+}
+
+.admin-brand span {
+  font-size: 9px;
+  letter-spacing: .24em;
+  color: var(--champagne);
+  text-transform: uppercase;
+}
+
+.admin-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-user {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ivory);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color .25s ease, background-color .25s ease, color .25s ease;
+}
+
+.admin-btn:hover:not(:disabled) {
+  border-color: var(--champagne);
+  color: var(--champagne);
+}
+
+.admin-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.admin-btn-primary {
+  background: var(--champagne);
+  border-color: var(--champagne);
+  color: var(--black);
+  font-weight: 500;
+}
+
+.admin-btn-primary:hover:not(:disabled) {
+  background: #e4cfa9;
+  border-color: #e4cfa9;
+  color: var(--black);
+}
+
+.admin-btn-danger {
+  border-color: rgba(192, 112, 90, .45);
+  color: #e0917c;
+}
+
+.admin-btn-danger:hover:not(:disabled) {
+  border-color: #e0917c;
+  color: #ffb8a6;
+}
+
+.admin-btn-sm {
+  padding: 7px 11px;
+  font-size: 9px;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+
+.admin-tab {
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+.admin-tab.is-active {
+  color: var(--champagne);
+  border-color: var(--line);
+  background: rgba(216, 193, 154, .06);
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.admin-panel {
+  background: var(--black-soft);
+  border: 1px solid var(--line);
+  padding: 24px;
+}
+
+.admin-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-panel-head h2 {
+  margin: 0;
+  font: 400 24px/1.1 "Cormorant Garamond", serif;
+}
+
+.admin-form {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.admin-field label {
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.admin-field input,
+.admin-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--black);
+  border: 1px solid var(--line);
+  color: var(--ivory);
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s ease;
+}
+
+.admin-field input:focus,
+.admin-field textarea:focus {
+  border-color: var(--champagne);
+}
+
+.admin-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ivory);
+  cursor: pointer;
+}
+
+.admin-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--champagne);
+}
+
+.admin-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px dashed var(--line);
+  background: rgba(8, 8, 8, .55);
+}
+
+.admin-upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-progress {
+  height: 2px;
+  background: rgba(237, 231, 220, .14);
+  overflow: hidden;
+}
+
+.admin-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--champagne);
+  transition: width .2s ease;
+}
+
+.admin-preview {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: rgba(8, 8, 8, .65);
+}
+
+.admin-item.no-thumb {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+}
+
+.admin-thumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: #141414;
+}
+
+.admin-order-badge {
+  font-size: 11px;
+  color: var(--champagne);
+  letter-spacing: .14em;
+}
+
+.admin-item-meta h3 {
+  margin: 0 0 4px;
+  font: 400 20px/1.15 "Cormorant Garamond", serif;
+}
+
+.admin-item-meta p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.admin-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.admin-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.admin-status {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-status.is-error {
+  border-color: rgba(192, 112, 90, .6);
+  color: #ffb8a6;
+  background: rgba(192, 112, 90, .08);
+}
+
+.admin-status.is-ok {
+  border-color: rgba(216, 193, 154, .55);
+  color: var(--champagne);
+  background: rgba(216, 193, 154, .08);
+}
+
+.admin-login-wrap {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.admin-login-box {
+  width: min(440px, 100%);
+  background: var(--black-soft);
+  border: 1px solid var(--line);
+  padding: 32px;
+}
+
+.admin-login-box h1 {
+  margin: 0 0 8px;
+  font: 400 32px/1.05 "Cormorant Garamond", serif;
+}
+
+.admin-login-box p {
+  margin: 0 0 24px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.admin-group-title {
+  margin: 12px 0 2px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font: 400 18px/1.2 "Cormorant Garamond", serif;
+  color: var(--champagne);
+}
+
+@media (max-width: 960px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-row-2 {
+    grid-template-columns: 1fr;
+  }
+  .admin-item,
+  .admin-item.no-thumb {
+    grid-template-columns: 1fr;
+  }
+  .admin-item-actions {
+    justify-content: flex-start;
+  }
+  .admin-field input,
+  .admin-field textarea {
+    font-size: 16px;
+  }
+}
